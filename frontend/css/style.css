@@ -13,7 +13,7 @@ body {
     color: #1f2d33;
 }
 
-/* ===== боковая панель (справа) ===== */
+/* боковая панель справа*/
 .sidebar {
     width: 300px;
     background: #ffffff;
@@ -24,7 +24,7 @@ body {
     border-left: 4px solid #99ccdb;
 }
 
-/* кнопка нового чата — контурная, не заливная */
+/* кнопка нового чата контурная, не заливная */
 .new-chat-btn {
     padding: 12px;
     background: #ffffff;
@@ -53,7 +53,7 @@ body {
     padding-right: 4px;
 }
 
-/* карточка сессии — с точкой-индикатором */
+/* карточка сессии с точкой-индикатором */
 .session-item {
     display: flex;
     justify-content: space-between;
@@ -125,7 +125,7 @@ body {
     color: #ffffff;
 }
 
-/* ===== область чата ===== */
+/*  область чата  */
 .chat-area {
     flex: 1;
     display: flex;
@@ -134,7 +134,7 @@ body {
     border-right: 1px solid #e6f4f8;
 }
 
-/* контейнер сообщений — с лёгкой сеткой на фоне */
+/* контейнер сообщений с лёгкой сеткой на фоне */
 .messages-box {
     flex: 1;
     padding: 30px 36px;
@@ -147,7 +147,7 @@ body {
     background-color: #ffffff;
 }
 
-/* пузырь сообщения — с иконкой-кружком */
+/* пузырь сообщения с иконкой-кружком */
 .message {
     max-width: 70%;
     padding: 14px 18px;
@@ -160,7 +160,7 @@ body {
     box-shadow: 0 2px 6px rgba(43, 122, 140, 0.08);
 }
 
-/* сообщение пользователя — справа, белое с синей рамкой */
+/* сообщение пользователя  */
 .message.user {
     align-self: flex-end;
     background: #ffffff;
@@ -169,7 +169,7 @@ body {
     border-bottom-right-radius: 6px;
 }
 
-/* сообщение бота — слева, залито акцентом */
+/* сообщение бота  */
 .message.bot {
     align-self: flex-start;
     background: #99ccdb;
@@ -189,7 +189,7 @@ body {
     border: 1px dashed #99ccdb;
 }
 
-/* ===== форма ввода ===== */
+/* форма ввода  */
 .input-form {
     display: flex;
     padding: 18px 28px;
@@ -199,7 +199,7 @@ body {
     align-items: center;
 }
 
-/* поле ввода — округлое, как поиск */
+/* поле ввода */
 .input-form input {
     flex: 1;
     padding: 13px 20px;
@@ -219,7 +219,7 @@ body {
     color: #9bb8c0;
 }
 
-/* кнопка отправки — круглая */
+/* кнопка отправки*/
 .input-form button {
     width: 90px;
     height: 48px;

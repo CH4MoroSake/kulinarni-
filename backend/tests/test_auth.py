@@ -13,7 +13,6 @@ def test_register_duplicate_email(client):
     payload = {"username": "user1", "email": "dup@example.com", "password": "secretpassword"}
     client.post("/auth/register", json=payload)
     
-    # Пытаемся зарегистрировать второго пользователя с тем же email
     response = client.post(
         "/auth/register",
         json={"username": "user2", "email": "dup@example.com", "password": "secretpassword"}
@@ -26,7 +25,7 @@ def test_login_success_and_fail(client):
         json={"username": "loginuser", "email": "login@example.com", "password": "mypassword"}
     )
 
-    # Успешный вход
+    #  вход
     res_ok = client.post("/auth/login", json={"email": "login@example.com", "password": "mypassword"})
     assert res_ok.status_code == 200
     assert "access_token" in res_ok.json()

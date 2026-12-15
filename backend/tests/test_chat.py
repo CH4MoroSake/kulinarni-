@@ -12,7 +12,6 @@ def test_chat_full_flow(client):
     assert res_session.status_code == 201
     session_id = res_session.json()["id"]
 
-    # 2. Проверяем, что диалог появился в списке сессий
     res_list = client.get("/chat/sessions", headers=headers)
     assert res_list.status_code == 200
     assert len(res_list.json()) == 1
@@ -26,7 +25,7 @@ def test_chat_full_flow(client):
     assert res_msg.status_code == 200
     assert res_msg.json()["sender"] == "bot"
 
-    # Проверка истории
+    # истории\удал
     res_hist = client.get(f"/chat/history/{session_id}", headers=headers)
     assert res_hist.status_code == 200
     messages = res_hist.json()
@@ -34,21 +33,17 @@ def test_chat_full_flow(client):
     assert messages[0]["sender"] == "user"
     assert messages[1]["sender"] == "bot"
 
-    # 5. Удаление диалога
     res_del = client.delete(f"/chat/session/{session_id}", headers=headers)
     assert res_del.status_code == 204
 
-    # список сессий снова пуст
     assert len(client.get("/chat/sessions", headers=headers).json()) == 0
 
 def test_access_another_user_session_forbidden(client):
     user1_headers = get_auth_headers(client, "user1", "u1@example.com")
     user2_headers = get_auth_headers(client, "user2", "u2@example.com")
 
-    # Первый пользователь создает чат
     session_id = client.post("/chat/session", headers=user1_headers).json()["id"]
 
-    # Второй пользователь читает историю или удаляет чужой чат
     res_hist = client.get(f"/chat/history/{session_id}", headers=user2_headers)
     assert res_hist.status_code == 404
 
