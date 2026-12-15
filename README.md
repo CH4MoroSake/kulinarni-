@@ -10,6 +10,7 @@
 - **Frontend:** HTML5, CSS3, JavaScript (ES-модули, fetch, async/await, localStorage)
 
 ## Структура проекта
+```text
 Mproject/
 ├── backend/
 │ ├── app/
@@ -34,6 +35,7 @@ Mproject/
 ├── .env.example
 ├── .gitignore
 └── README.md
+```
 
 ## Возможности
 
